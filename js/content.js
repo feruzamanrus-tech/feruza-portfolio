@@ -8,7 +8,7 @@ window.SITE = {
   /* ---------- ALOQA ----------
      Bo'sh qoldirilgan ("") maydon saytda ko'rsatilmaydi. */
   contacts: {
-    phone: "+998 77 878 78 11",
+    phone: "+998 77 151 84 12",
     email: "",                              // ← elektron pochtangizni shu yerga yozing
     instagram: "feruza.marketing.uz",       // instagram.com/feruza.marketing.uz
     telegram: "feruzamarketinguz",          // shaxsiy akkaunt — yozish uchun

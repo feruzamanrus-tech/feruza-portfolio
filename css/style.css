@@ -43,6 +43,18 @@ body {
   overflow-x: hidden;
 }
 
+/* Premium qog'oz teksturasi — juda yengil "don" effekti */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: .05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 img, video { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -201,7 +213,13 @@ ul, ol { list-style: none; }
 .burger[aria-expanded="true"] span:last-child { top: 21px; transform: rotate(-45deg); }
 
 /* ---------- Hero ---------- */
-.hero { padding: 64px 0 80px; }
+.hero {
+  padding: 64px 0 80px;
+  background:
+    radial-gradient(760px 560px at 82% 18%, rgba(122, 86, 64, .16), transparent 62%),
+    radial-gradient(620px 460px at 8% 92%, rgba(110, 28, 43, .07), transparent 62%),
+    linear-gradient(180deg, #F8F3ED 0%, #F4EDE4 100%);
+}
 
 .hero__inner {
   display: grid;
@@ -296,7 +314,7 @@ ul, ol { list-style: none; }
   max-width: 250px;
   padding: 16px 20px;
   border-radius: 14px;
-  background: var(--ink);
+  background: linear-gradient(135deg, var(--bordo) 0%, #4E2A24 100%);
   color: #fff;
   box-shadow: 0 20px 40px rgba(23, 18, 17, .18);
 }
@@ -337,9 +355,25 @@ ul, ol { list-style: none; }
 /* ---------- Bo'limlar ---------- */
 .section { padding: var(--section) 0; scroll-margin-top: 70px; }
 .section--paper { background: var(--paper); }
-.section--dark { background: var(--dark); color: var(--cream); }
-.section--dark .kicker { color: var(--cream-muted); }
-.section--dark .h2 em { color: #D9A3AC; }
+/* Iliq qum rangli bo'lim (Men haqimda) */
+.section--sand {
+  position: relative;
+  background:
+    radial-gradient(800px 420px at 100% 0%, rgba(122, 86, 64, .12), transparent 65%),
+    radial-gradient(600px 380px at 0% 100%, rgba(110, 28, 43, .06), transparent 65%),
+    linear-gradient(180deg, #EFE5D8 0%, #F3EBE1 100%);
+}
+
+/* Bordo-jigarrang premium bo'lim (Aloqa) — qora emas */
+.section--wine {
+  background:
+    radial-gradient(900px 520px at 0% 0%, rgba(255, 255, 255, .08), transparent 60%),
+    radial-gradient(700px 500px at 100% 100%, rgba(122, 86, 64, .55), transparent 65%),
+    linear-gradient(135deg, #7A2434 0%, #5E1D29 50%, #4E3427 100%);
+  color: var(--cream);
+}
+.section--wine .kicker { color: rgba(243, 236, 227, .72); }
+.section--wine .h2 em { color: #EBCDB8; }
 
 .section__head { display: flex; flex-direction: column; gap: 18px; margin-bottom: 64px; }
 .section__head--row {
@@ -358,17 +392,19 @@ ul, ol { list-style: none; }
   gap: 80px;
   align-items: start;
 }
-.about__story { display: flex; flex-direction: column; gap: 22px; color: var(--cream-muted); font-size: 17px; line-height: 1.8; }
-.about__story .lead { color: var(--cream); font-size: 20px; line-height: 1.7; }
+.about__story { display: flex; flex-direction: column; gap: 22px; color: var(--ink-2); font-size: 17px; line-height: 1.8; }
+.about__story .lead { color: var(--ink); font-size: 20px; line-height: 1.7; }
 
 .quote {
-  padding: 32px;
+  padding: 32px 32px 32px 36px;
   border-radius: var(--radius);
-  background: var(--dark-2);
-  border: 1px solid var(--dark-line);
+  background: rgba(255, 255, 255, .7);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--bordo);
+  box-shadow: 0 18px 40px rgba(74, 51, 38, .07);
 }
-.quote p { font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.5; color: var(--cream); }
-.quote cite { display: block; margin-top: 16px; font-style: normal; font-size: 14px; color: var(--cream-muted); }
+.quote p { font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.5; color: var(--ink); }
+.quote cite { display: block; margin-top: 16px; font-style: normal; font-size: 14px; color: var(--muted); }
 
 .journey { margin-top: 40px; position: relative; }
 .journey::before {
@@ -376,7 +412,7 @@ ul, ol { list-style: none; }
   position: absolute;
   left: 5px; top: 8px; bottom: 8px;
   width: 1px;
-  background: var(--dark-line);
+  background: var(--line);
 }
 .journey li { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 0 0 26px 32px; }
 .journey li:last-child { padding-bottom: 0; }
@@ -386,12 +422,12 @@ ul, ol { list-style: none; }
   left: 0; top: 7px;
   width: 11px; height: 11px;
   border-radius: 50%;
-  background: var(--dark);
+  background: #F3EBE1;
   border: 2px solid var(--brown);
 }
-.journey li:last-child::before { background: #D9A3AC; border-color: #D9A3AC; }
-.journey__time { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cream-muted); }
-.journey__text { font-size: 16px; color: var(--cream); }
+.journey li:last-child::before { background: var(--bordo); border-color: var(--bordo); }
+.journey__time { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--brown); }
+.journey__text { font-size: 16px; color: var(--ink); }
 
 /* ---------- Ta'lim ---------- */
 .timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -579,10 +615,10 @@ body.modal-open { overflow: hidden; }
   align-items: center;
 }
 .contact__intro { display: flex; flex-direction: column; gap: 20px; }
-.contact__text { max-width: 440px; color: var(--cream-muted); font-size: 17px; }
+.contact__text { max-width: 440px; color: rgba(243, 236, 227, .82); font-size: 17px; }
 .contact__socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
 
-.contact__list { border-top: 1px solid var(--dark-line); }
+.contact__list { border-top: 1px solid rgba(243, 236, 227, .2); }
 .contact__item a,
 .contact__item > div {
   display: flex;
@@ -590,19 +626,20 @@ body.modal-open { overflow: hidden; }
   justify-content: space-between;
   gap: 16px;
   padding: 24px 4px;
-  border-bottom: 1px solid var(--dark-line);
+  border-bottom: 1px solid rgba(243, 236, 227, .2);
   transition: padding .25s ease, color .25s ease;
 }
-.contact__item a:hover { padding-left: 14px; color: #D9A3AC; }
-.contact__label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cream-muted); }
+.contact__item a:hover { padding-left: 14px; color: #EBCDB8; }
+.contact__label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(243, 236, 227, .65); }
 .contact__value { display: block; margin-top: 4px; font-family: var(--serif); font-size: 24px; line-height: 1.3; word-break: break-word; }
-.contact__arrow { flex: none; font-size: 22px; color: var(--cream-muted); }
-.contact__item--empty .contact__value { font-family: var(--sans); font-size: 15px; color: var(--cream-muted); }
+.contact__arrow { flex: none; font-size: 22px; color: rgba(243, 236, 227, .65); }
+.contact__item--empty .contact__value { font-family: var(--sans); font-size: 15px; color: rgba(243, 236, 227, .65); }
 
-/* ---------- Footer ---------- */
-.footer { background: var(--dark); color: var(--cream-muted); border-top: 1px solid var(--dark-line); }
+/* ---------- Footer (iliq jigarrang, qora emas) ---------- */
+.footer { background: #3F2B22; color: rgba(243, 236, 227, .7); }
+.footer .brand__mark { background: var(--cream); color: var(--bordo); }
 .footer .brand__text { color: var(--cream); }
-.footer .brand__text em { color: var(--cream-muted); }
+.footer .brand__text em { color: #D8BFA9; }
 .footer__inner {
   display: flex;
   align-items: center;
